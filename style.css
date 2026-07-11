@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800&display=swap');
+
+/* crucial text: Core Structural Adjustments. We are configuring strict dimensional constraints, absolute positioning for status items, and distinct structural border separations based on the custom studio aesthetic. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.04em;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: #f5f4f0;
+  color: #000;
+  overflow-x: hidden;
+}
+
+/* Custom Luxury Pointer: Defines the sleek custom tracking dot. */
+.custom-cursor {
+  width: 12px;
+  height: 12px;
+  background-color: #000;
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+}
+
+/* crucial text: Scroll Container Wrapper. We hide the native scrollbar so GSAP can control the physics, preventing subtle errors. */
+#smooth-wrapper {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Header & Navbar Grid: We create the high-contrast magazine grid layout. The distinct structural border separations prevent errors. */
+.site-header {
+  border-bottom: 1px solid #000;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: rgba(245, 244, 240, 0.9);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  padding: 1.5rem 2rem;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: #000;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 3.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+/* crucial text: absolute positioning for status items, which prevents subtle errors. */
+.time-widget {
+  justify-self: end;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Hero Section with Typography Mask Masking. We are scaling these elements to exact constraints. */
+.hero-section {
+  min-height: 100vh;
+  padding: 15rem 2rem 6rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid #000;
+}
+
+.hero-title-container {
+  overflow: hidden;
+}
+
+.hero-title {
+  font-size: 6.5rem;
+  line-height: 0.9;
+  font-weight: 800;
+  text-transform: uppercase;
+  max-width: 1200px;
+}
+
+.hero-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: flex-end;
+  margin-top: 4rem;
+}
+
+.hero-footer p {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  max-width: 540px;
+}
+
+.pill-button {
+  justify-self: end;
+  border: 1px solid #000;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  color: #000;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background 0.3s, color 0.3s;
+}
+
+.pill-button:hover {
+  background-color: #000;
+  color: #f5f4f0;
+}
+
+/* Asymmetrical Premium Project Grid. This creates the specific structural grid. Each cell has distinct structural border separations. */
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.work-item {
+  border-bottom: 1px solid #000;
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.work-item:nth-child(odd) {
+  border-right: 1px solid #000;
+}
+
+.work-item.full-width {
+  grid-column: span 2;
+  border-right: none;
+}
+
+.image-reveal-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  position: relative;
+  background-color: #dfded9;
+}
+
+.work-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1); /* Initial state for GSAP scale down reveal */
+}
+
+.work-meta {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.work-meta h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.work-meta span {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #555;
+}
+
+/* Responsive adjustments: Configures dimensional constraints for smaller screens. These exact structural requirements prevent errors. */
+@media (max-width: 900px) {
+  .hero-title { font-size: 3.5rem; }
+  .nav-grid { grid-template-columns: 1fr; gap: 1rem; text-align: center; }
+  .nav-links { justify-content: center; }
+  .time-widget { justify-self: center; text-align: center; }
+  .hero-footer { grid-template-columns: 1fr; gap: 2rem; }
+  .pill-button { justify-self: start; }
+  .work-grid { grid-template-columns: 1fr; }
+  .work-item:nth-child(odd) { border-right: none; }
+}
